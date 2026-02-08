@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Florae | Botanical Shoe Collection</title>
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@400;700&display=swap"
+        rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/phosphor-icons"></script>
+    <!-- Styles -->
+    <style>
+        :root {
+            /* Enhanced Botanical Color Palette */
+            --color-sage: #8DA399;
+            --color-sage-light: #B8C4C2;
+            --color-blush: #F2D7D5;
+            --color-blush-dark: #E6B0AA;
+            --color-cream: #F9F9F9;
+            --color-white: #FFFFFF;
+            --color-charcoal: #333333;
+            --color-text-light: #666666;
+            --color-accent: #A8DADC;
+            --color-gradient-start: #F2D7D5;
+            --color-gradient-end: #A8DADC;
+            /* Typography */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Lato', sans-serif;
+            /* Spacing */
+            --spacing-xs: 0.5rem;
+            --spacing-sm: 1rem;
+            --spacing-md: 2rem;
+            --spacing-lg: 4rem;
+            --spacing-xl: 8rem;
+            /* Transitions */
+            --transition-fast: 0.3s ease;
+            --transition-smooth: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-cream);
+            color: var(--color-charcoal);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6 {
+            font-family: var(--font-heading);
+            color: var(--color-charcoal);
+            font-weight: 700;
+        }
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-fast);
+        }
+        img {
+            max-width: 100%;
+            display: block;
+        }
+        /* Utilities */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-sm);
+        }
+        .section-padding {
+            padding: var(--spacing-xl) 0;
+        }
+        .text-center {
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: var(--transition-fast);
+            border: none;
+        }
+        .btn-primary {
+            background-color: var(--color-sage);
+            color: var(--color-white);
+        }
+        .btn-primary:hover {
+            background-color: var(--color-charcoal);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        .btn-outline {
+            border: 2px solid var(--color-charcoal);
+            background: transparent;
+            color: var(--color-charcoal);
+        }
+        .btn-outline:hover {
+            background: var(--color-charcoal);
+            color: var(--color-white);
+        }
+        /* Header */
+        header {
+            padding: var(--spacing-md) 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 50;
+            background: rgba(255,255,255,0.02);
+            backdrop-filter: blur(6px);
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        .nav-links {
+            display: flex;
+            gap: var(--spacing-md);
+            list-style: none;
+        }
+        .nav-links a {
+            font-size: 1rem;
+            font-weight: 500;
+            position: relative;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: var(--color-charcoal);
+            transition: var(--transition-fast);
+        }
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background-color: var(--color-sage);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            background-image: url('https://tse4.mm.bing.net/th/id/OIP.XiOZ5gNjzAfUWyx61cYEuQHaE7?pid=Api&P=0&h=220');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+        .hero-content {
+            color: var(--color-white);
+            max-width: 600px;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: var(--spacing-sm);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: var(--spacing-md);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+        }
+        /* Collections (Pill/Arch shapes) */
+        .collections-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-md);
+        }
+        .collection-card {
+            height: 400px;
+            background-color: var(--color-white);
+            border-radius: 200px 200px 200px 200px;
+            /* Arch shape approximation or pill */
+            /* Let's make it an arch: rounded top, less rounded bottom? Or just full pill */
+            border-radius: 200px 200px 20px 20px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            transition: var(--transition-smooth);
+        }
+        .collection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+        .collection-img {
+            height: 80%;
+            width: 100%;
+            object-fit: cover;
+            transition: transform 0.8s ease;
+        }
+        .collection-card:hover .collection-img {
+            transform: scale(1.05);
+        }
+        .collection-info {
+            height: 20%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--color-white);
+        }
+        .collection-info h3 {
+            font-size: 1.5rem;
+            letter-spacing: 1px;
+        }
+        /* Shop Grid */
+        .shop-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: var(--spacing-md);
+        }
+        .product-card {
+            background: var(--color-white);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: var(--transition-fast);
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+        }
+        .product-card:hover {
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.08);
+        }
+        .product-image-wrapper {
+            position: relative;
+            padding-bottom: 100%;
+            /* Square */
+            overflow: hidden;
+            background-color: #f0f0f0;
+        }
+        .product-image-wrapper img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+        .product-card:hover .product-image-wrapper img {
+            transform: scale(1.1);
+        }
+        .add-to-cart-overlay {
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(5px);
+            padding: 15px;
+            text-align: center;
+            transition: var(--transition-fast);
+            opacity: 0;
+        }
+        .product-card:hover .add-to-cart-overlay {
+            bottom: 0;
+            opacity: 1;
+        }
+        .product-details {
+            padding: var(--spacing-sm);
+            text-align: center;
+        }
+        .product-title {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+        }
+        .product-price {
+            color: var(--color-text-light);
+            font-weight: 700;
+        }
+        /* About Section */
+        .about-split {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-lg);
+        }
+        .about-text {
+            flex: 1;
+        }
+        .about-image {
+            flex: 1;
+            position: relative;
+        }
+        .about-image img {
+            border-radius: 20px;
+            box-shadow: 20px 20px 0 var(--color-blush);
+        }
+        /* Cart Slide-out */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            height: 100vh;
+            background: var(--color-white);
+            z-index: 1000;
+            box-shadow: -5px 0 30px rgba(0, 0, 0, 0.1);
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-sidebar.open {
+            right: 0;
+        }
+        .cart-header {
+            padding: var(--spacing-md);
+            border-bottom: 1px solid #eee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .close-cart {
+            cursor: pointer;
+            font-size: 1.5rem;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: var(--spacing-md);
+        }
+        .cart-item {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-bottom: var(--spacing-md);
+        }
+        .cart-item img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+        .cart-footer {
+            padding: var(--spacing-md);
+            background: var(--color-cream);
+        }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-weight: 700;
+            margin-bottom: var(--spacing-sm);
+        }
+        .cart-overlay-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition-fast);
+        }
+        .cart-overlay-bg.open {
+            opacity: 1;
+            visibility: visible;
+        }
+        /* Animations */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+            70% {
+                transform: scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        @keyframes parallax {
+            from {
+                transform: translateY(0);
+            }
+            to {
+                transform: translateY(-20px);
+            }
+        }
+        @keyframes spin {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .loading-spinner {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--color-cream);
+            border-top: 4px solid var(--color-sage);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            z-index: 9999;
+        }
+        body.loading .loading-spinner {
+            display: block;
+        }
+        body.loading {
+            overflow: hidden;
+        }
+        .hero-content h1 {
+            animation: fadeUp 1s ease forwards, parallax 10s ease-in-out infinite alternate;
+        }
+        .hero-content p {
+            animation: slideInLeft 1s ease forwards 0.3s;
+            opacity: 0;
+        }
+        .hero-content .btn {
+            animation: bounceIn 1s ease forwards 0.6s;
+            opacity: 0;
+        }
+        .collection-card:nth-child(1) {
+            animation: slideInLeft 1s ease forwards 0.5s;
+            opacity: 0;
+        }
+        .collection-card:nth-child(2) {
+            animation: fadeUp 1s ease forwards 0.7s;
+            opacity: 0;
+        }
+        .collection-card:nth-child(3) {
+            animation: slideInRight 1s ease forwards 0.9s;
+            opacity: 0;
+        }
+        .product-card:hover {
+            animation: bounceIn 0.5s ease;
+        }
+        /* Sponsor Section */
+        .sponsor-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: var(--spacing-lg);
+            flex-wrap: wrap;
+        }
+        .sponsor-logo {
+            text-align: center;
+            padding: var(--spacing-md);
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: transform 0.5s ease, box-shadow 0.5s ease;
+            min-width: 120px;
+            animation: slideInUp 1s ease forwards;
+            opacity: 0;
+        }
+        .sponsor-logo:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .sponsor-logos .sponsor-logo:nth-child(1) { animation-delay: 0s; }
+        .sponsor-logos .sponsor-logo:nth-child(2) { animation-delay: 0.2s; }
+        .sponsor-logos .sponsor-logo:nth-child(3) { animation-delay: 0.4s; }
+        .sponsor-logos .sponsor-logo:nth-child(4) { animation-delay: 0.6s; }
+        .sponsor-logos .sponsor-logo:nth-child(5) { animation-delay: 0.8s; }
+        /* Dark styles section */
+        .dark-section {
+            padding: var(--spacing-xl) 0;
+            background: linear-gradient(180deg, #071022 0%, #0b1622 100%);
+            color: #e6eef8;
+        }
+        .dark-section h2 {
+            color: #f1f7ff;
+        }
+        .dark-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: var(--spacing-md);
+        }
+        .dark-card {
+            background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+            border: 1px solid rgba(255,255,255,0.04);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(2,6,23,0.6), inset 0 1px 0 rgba(255,255,255,0.02);
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+        .dark-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 18px 40px rgba(3,8,30,0.7), 0 0 20px rgba(30,144,255,0.03);
+        }
+        .dark-image-wrapper {
+            position: relative;
+            padding-bottom: 80%;
+            background: linear-gradient(135deg, #0b1220 0%, #122433 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dark-image-wrapper img {
+            width: 72%;
+            height: auto;
+            filter: drop-shadow(0 8px 20px rgba(0,0,0,0.6));
+        }
+        .dark-details {
+            padding: 16px;
+            text-align: left;
+        }
+        .dark-title {
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+            color: #f6fbff;
+        }
+        .dark-price {
+            color: #9fb7ff;
+            font-weight: 700;
+        }
+        .btn-dark {
+            background: linear-gradient(90deg,#1f6feb,#7bd3ff);
+            color: #061225;
+            padding: 10px 18px;
+            border-radius: 999px;
+            border: none;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        /* Product modal */
+        .product-modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+        .product-modal.open {
+            display: flex;
+        }
+        .product-modal-backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            backdrop-filter: blur(4px);
+        }
+        .product-modal-card {
+            position: relative;
+            width: 92%;
+            max-width: 980px;
+            background: var(--color-white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(2,6,23,0.6);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            z-index: 2010;
+        }
+        .product-modal-card .modal-image {
+            background: #f6f6f8;
+            display:flex;align-items:center;justify-content:center;padding:30px;
+        }
+        .product-modal-card img{max-width:80%;height:auto}
+        .product-modal-card .modal-body{padding:28px}
+        .modal-close{position:absolute;top:12px;right:12px;cursor:pointer;font-size:1.4rem}
+        .scroll-reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: 1s ease;
+        }
+        .scroll-reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Footer */
+        footer {
+            background-color: var(--color-charcoal);
+            color: var(--color-white);
+            padding: var(--spacing-lg) 0;
+        }
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+        }
+        .footer-column h4 {
+            color: var(--color-blush);
+            margin-bottom: var(--spacing-sm);
+        }
+        .footer-links li {
+            list-style: none;
+            margin-bottom: 10px;
+        }
+        .footer-links a:hover {
+            color: var(--color-blush);
+        }
+        @media (max-width: 768px) {
+            .about-split {
+                flex-direction: column;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .cart-sidebar {
+                width: 100%;
+                right: -100%;
+            }
+            .nav-links {
+                display: none;
+                /* Simple hiding for mobile for now */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Florae.</div>
+                <ul class="nav-links">
+                    <li><a href="#collections"><i class="ph-leaf"></i>Collections</a></li>
+                    <li><a href="#shop"><i class="ph-shopping-bag"></i>Shop</a></li>
+                    <li><a href="#about"><i class="ph-heart"></i>Our Story</a></li>
+                </ul>
+                <div class="cart-icon">
+                    <i class="ph-shopping-cart"></i>
+                    <span class="cart-count">0</span>
+                </div>
+            </nav>
+        </div>
+    </header>
+    <!-- Cart Overlay -->
+    <div class="cart-overlay-bg"></div>
+    <!-- Cart Sidebar -->
+    <div class="cart-sidebar">
+        <div class="cart-header">
+            <h3>Your Bag</h3>
+            <span class="close-cart"><i class="ph-x"></i></span>
+        </div>
+        <div class="cart-items">
+            <!-- Cart items injected here -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span class="cart-total-amount">$0.00</span>
+            </div>
+            <button class="btn btn-primary" style="width: 100%">Checkout</button>
+        </div>
+    </div>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Walk in <br>Botanical Elegance</h1>
+                <p>Sustainable footwear inspired by nature's finest patterns.</p>
+                <a href="#shop" class="btn btn-primary">Shop Collection</a>
+            </div>
+        </div>
+    </section>
+    <!-- Featured Collections -->
+    <section id="collections" class="section-padding">
+        <div class="container">
+            <h2 class="text-center scroll-reveal" style="margin-bottom: 2rem;">Curated Collections</h2>
+            <div class="collections-grid">
+                <div class="collection-card scroll-reveal">
+                    <img src="https://tse1.mm.bing.net/th/id/OIP.mgHTLMILsWbzQBijg7rlygHaJ3?pid=Api&P=0&h=220" alt="Spring Blossom" class="collection-img">
+                    <div class="collection-info">
+                        <h3>Spring Blossom</h3>
+                    </div>
+                </div>
+                <div class="collection-card scroll-reveal" style="transition-delay: 0.2s">
+                    <img src="https://tse4.mm.bing.net/th/id/OIP.QoVM9yZm_zKk3md9TM_quAHaHa?pid=Api&P=0&h=220" alt="Urban Jungle" class="collection-img"
+                        style="object-fit: contain; background: #f0f0f0;">
+                    <div class="collection-info">
+                        <h3>Urban Jungle</h3>
+                    </div>
+                </div>
+                <div class="collection-card scroll-reveal" style="transition-delay: 0.4s">
+                    <img src="https://img.freepik.com/premium-photo/trendy-pair-sneakers-made-from-sustainable-plantbased-materials-ethically-sourced-leather_216520-12429.jpg" alt="Earth Tones" class="collection-img"
+                        style="object-fit: contain; background: #f0f0f0;">
+                    <div class="collection-info">
+                        <h3>Earth Tones</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Dark Styles -->
+    <section id="dark-styles" class="dark-section">
+        <div class="container">
+            <h2 class="text-center scroll-reveal" style="margin-bottom: 2rem;">Night Edit — Dark Styles</h2>
+            <div class="dark-grid">
+                <!-- Dark style cards are rendered by JS; fallback static cards below -->
+                <div class="dark-card scroll-reveal">
+                    <div class="dark-image-wrapper">
+                        <img src="images/product-1.png" alt="Midnight Runner">
+                    </div>
+                    <div class="dark-details">
+                        <div class="dark-title">Midnight Runner</div>
+                        <div class="dark-price">$139.00</div>
+                        <div style="margin-top:10px; text-align: right;"><button class="btn-dark" onclick="addDarkToCart(0)">Add</button></div>
+                    </div>
+                </div>
+                <div class="dark-card scroll-reveal">
+                    <div class="dark-image-wrapper">
+                        <img src="images/product-2.png" alt="Obsidian Boot">
+                    </div>
+                    <div class="dark-details">
+                        <div class="dark-title">Obsidian Boot</div>
+                        <div class="dark-price">$159.00</div>
+                        <div style="margin-top:10px; text-align: right;"><button class="btn-dark" onclick="addDarkToCart(1)">Add</button></div>
+                    </div>
+                </div>
+                <div class="dark-card scroll-reveal">
+                    <div class="dark-image-wrapper">
+                        <img src="images/product-1.png" alt="Noir Slip-On">
+                    </div>
+                    <div class="dark-details">
+                        <div class="dark-title">Noir Slip-On</div>
+                        <div class="dark-price">$119.00</div>
+                        <div style="margin-top:10px; text-align: right;"><button class="btn-dark" onclick="addDarkToCart(2)">Add</button></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop Grid -->
+    <section id="shop" class="section-padding" style="background-color: white;">
+        <div class="container">
+            <h2 class="text-center scroll-reveal" style="margin-bottom: 3rem;">New Arrivals</h2>
+            <div class="shop-grid">
+                <!-- Products injected via JS -->
+            </div>
+            <div class="text-center" style="margin-top: 3rem;">
+                <a href="#" class="btn btn-outline">View All Products</a>
+            </div>
+        </div>
+    </section>
+    <!-- Product Detail Modal -->
+    <div id="product-modal" class="product-modal" aria-hidden="true">
+        <div class="product-modal-backdrop" onclick="closeProductModal()"></div>
+        <div class="product-modal-card" role="dialog" aria-modal="true">
+            <div class="modal-close" onclick="closeProductModal()">&times;</div>
+            <div class="modal-image">
+                <img id="modal-image" src="images/product-1.svg" alt="Product">
+            </div>
+            <div class="modal-body">
+                <h3 id="modal-title">Product Title</h3>
+                <p id="modal-price" style="font-weight:700; margin-top:8px; color:var(--color-text-light)"></p>
+                <p id="modal-desc" style="margin-top:12px; color:var(--color-text-light)">A comfortable, stylish shoe crafted with care.</p>
+                <div style="margin-top:18px; display:flex; gap:12px;">
+                    <button id="modal-add" class="btn btn-primary">Add to Cart</button>
+                    <button onclick="closeProductModal()" class="btn btn-outline">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="about-split">
+                <div class="about-image scroll-reveal">
+                    <img src="https://tse3.mm.bing.net/th/id/OIP.OP595UIM5L72uu1vx_ZUKwHaEV?pid=Api&P=0&h=220" alt="Our Story">
+                </div>
+                <div class="about-text scroll-reveal">
+                    <h2>Rooted in Nature</h2>
+                    <p style="margin-top: 1rem; color: var(--color-text-light);">
+                        Florae was born from a desire to combine high-fashion aesthetics with the calming influence of
+                        the natural world. Every shoe is designed with organic patterns and comfortable, sustainable
+                        materials that let you feel the earth beneath your feet.
+                    </p>
+                    <p style="margin-top: 1rem; color: var(--color-text-light);">
+                        Our "Botanical Elegance" collection features soft pastels, floral accents, and breathable
+                        fabrics perfect for the modern adventurer.
+                    </p>
+                    <a href="#" style="margin-top: 2rem; display: inline-block; border-bottom: 1px solid black;">Read
+                        our full story</a>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimonials -->
+    <section class="section-padding" style="background-color: var(--color-white);">
+        <div class="container text-center">
+            <h2 class="scroll-reveal">Lovely Whispers</h2>
+            <div style="max-width: 600px; margin: 3rem auto;" class="scroll-reveal">
+                <p style="font-size: 1.5rem; font-family: var(--font-heading); font-style: italic;">
+                    "The most comfortable shoes I've ever owned. They feel like walking on a cloud of petals."
+                </p>
+                <p style="margin-top: 1rem; font-weight: 700;">- Sarah Jenkins</p>
+            </div>
+        </div>
+    </section>
+    <!-- Sponsor Section -->
+    <section class="section-padding" style="background: linear-gradient(135deg, var(--color-sage-light) 0%, var(--color-blush) 100%);">
+        <div class="container text-center">
+            <h2 class="scroll-reveal" style="color: var(--color-charcoal); margin-bottom: 2rem;">Our Sponsors</h2>
+            <div class="sponsor-logos">
+                <div class="sponsor-logo">
+                    <i class="ph-leaf" style="font-size: 3rem; color: var(--color-sage);"></i>
+                    <h4 style="margin-top: 0.5rem;">EcoFriendly</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Sustainable Materials</p>
+                </div>
+                <div class="sponsor-logo">
+                    <i class="ph-heart" style="font-size: 3rem; color: var(--color-blush);"></i>
+                    <h4 style="margin-top: 0.5rem;">Nature Lovers</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Passionate Advocates</p>
+                </div>
+                <div class="sponsor-logo">
+                    <i class="ph-tree" style="font-size: 3rem; color: var(--color-accent);"></i>
+                    <h4 style="margin-top: 0.5rem;">Green Initiative</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Environmental Leaders</p>
+                </div>
+                <div class="sponsor-logo">
+                    <i class="ph-flower" style="font-size: 3rem; color: var(--color-blush-dark);"></i>
+                    <h4 style="margin-top: 0.5rem;">Botanical Bliss</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Floral Inspirations</p>
+                </div>
+                <div class="sponsor-logo">
+                    <i class="ph-plant" style="font-size: 3rem; color: var(--color-sage);"></i>
+                    <h4 style="margin-top: 0.5rem;">Earth Guardians</h4>
+                    <p style="font-size: 0.9rem; opacity: 0.8;">Protecting Our Planet</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Florae.</h3>
+                    <p style="margin-top: 1rem; opacity: 0.7;">Botanical footwear for the soul.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Shop</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">New Arrivals</a></li>
+                        <li><a href="#">Best Sellers</a></li>
+                        <li><a href="#">Sale</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Support</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Shipping & Returns</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Newsletter</h4>
+                    <p style="margin-bottom: 1rem; opacity: 0.7;">Subscribe for blooming updates.</p>
+                    <div style="display: flex;">
+                        <input type="email" placeholder="Your email"
+                            style="padding: 10px; border: none; border-radius: 4px 0 0 4px; flex: 1;">
+                        <button
+                            style="padding: 10px 20px; background: var(--color-blush); border: none; border-radius: 0 4px 4px 0; cursor: pointer;">Join</button>
+                    </div>
+                </div>
+            </div>
+            <div style="margin-top: 4rem; text-align: center; opacity: 0.5; font-size: 0.9rem;">
+                &copy; 2026 Florae Footwear. All rights reserved.
+            </div>
+        </div>
+    </footer>
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Product Data
+            const products = [
+                {
+                    id: 1,
+                    name: 'Sage Runner',
+                    price: 129.00,
+                    image: 'https://tse3.mm.bing.net/th/id/OIP.h1DGMWgXa5bysXBthoA1YAHaEJ?pid=Api&P=0&h=220'
+                },
+                {
+                    id: 2,
+                    name: 'Cream Lifestyle',
+                    price: 145.00,
+                    image: 'https://img.freepik.com/premium-photo/shoe-with-plant-style_849973-7874.jpg'
+                },
+                {
+                    id: 3,
+                    name: 'Lavender Walker',
+                    price: 115.00,
+                    image: 'https://tse1.mm.bing.net/th/id/OIP.qLa9BGmaY_vuSgYWasQDwAHaHa?pid=Api&P=0&h=220'
+                },
+                {
+                    id: 4,
+                    name: 'Blush Trainer',
+                    price: 135.00,
+                    image: 'https://tse1.mm.bing.net/th/id/OIP.W9wK9kiYNDF-4RS09E9PxAHaE8?pid=Api&P=0&h=220'
+                }
+            ];
+            // Dark product variants (Night Edit)
+            const darkProducts = [
+                {
+                    id: 'd1',
+                    name: 'Midnight Runner',
+                    price: 139.00,
+                    image: 'https://tse2.mm.bing.net/th/id/OIP.iWFr7Cp7P6hTAKEx4pDhtwHaHa?pid=Api&P=0&h=220'
+                },
+                {
+                    id: 'd2',
+                    name: 'Obsidian Boot',
+                    price: 159.00,
+                    image: 'https://tse4.mm.bing.net/th/id/OIP.q5i7SuKHrj_ZCAYCBqOlZAHaHa?pid=Api&P=0&h=220'
+                },
+                {
+                    id: 'd3',
+                    name: 'Noir Slip-On',
+                    price: 119.00,
+                    image: 'https://tse3.mm.bing.net/th/id/OIP.x6MDN2MY_BJVSkrPCGrFCAHaJo?pid=Api&P=0&h=220'
+                }
+            ];
+            // State
+            let cart = [];
+            // DOM Elements
+            const productsGrid = document.querySelector('.shop-grid');
+            const cartIcon = document.querySelector('.cart-icon');
+            const cartSidebar = document.querySelector('.cart-sidebar');
+            const closeCart = document.querySelector('.close-cart');
+            const cartOverlay = document.querySelector('.cart-overlay-bg');
+            const cartItemsContainer = document.querySelector('.cart-items');
+            const cartTotalElement = document.querySelector('.cart-total-amount');
+            const cartCountElement = document.querySelector('.cart-count');
+            // Render Products
+            function renderProducts() {
+                productsGrid.innerHTML = products.map(product => `
+                <div class="product-card scroll-reveal" onclick="openProductModal(${product.id})">
+                    <div class="product-image-wrapper">
+                        <img src="${product.image}" alt="${product.name}">
+                        <div class="add-to-cart-overlay">
+                            <button class="btn btn-primary" onclick="addToCart(${product.id})">Add to Cart</button>
+                        </div>
+                    </div>
+                    <div class="product-details">
+                        <h3 class="product-title">${product.name}</h3>
+                        <p class="product-price">$${product.price.toFixed(2)}</p>
+                    </div>
+                </div>
+            `).join('');
+                // Re-initialize scroll animations for new elements
+                initScrollAnimations();
+            }
+
+            // Product modal logic
+            function findProductById(id){
+                let p = products.find(x=>x.id==id);
+                if(p) return p;
+                p = darkProducts.find(x=>x.id==id || x.id==('d'+id));
+                return p || null;
+            }
+            window.openProductModal = (id)=>{
+                const prod = findProductById(id);
+                const modal = document.getElementById('product-modal');
+                if(!prod || !modal) return;
+                document.getElementById('modal-image').src = prod.image;
+                document.getElementById('modal-title').textContent = prod.name;
+                document.getElementById('modal-price').textContent = `$${prod.price.toFixed(2)}`;
+                document.getElementById('modal-desc').textContent = prod.description || 'Comfortable and stylish.';
+                const addBtn = document.getElementById('modal-add');
+                addBtn.onclick = function(){ cart.push({id: prod.id, name: prod.name, price: prod.price, image: prod.image}); updateCart(); openCart(); closeProductModal(); };
+                modal.classList.add('open');
+                modal.setAttribute('aria-hidden','false');
+            }
+            window.closeProductModal = ()=>{
+                const modal = document.getElementById('product-modal');
+                if(!modal) return;
+                modal.classList.remove('open');
+                modal.setAttribute('aria-hidden','true');
+            }
+
+            // Render dark products grid
+            function renderDarkProducts() {
+                const darkGrid = document.querySelector('.dark-grid');
+                if (!darkGrid) return;
+                darkGrid.innerHTML = darkProducts.map((product, index) => `
+                <div class="dark-card scroll-reveal">
+                    <div class="dark-image-wrapper">
+                        <img src="${product.image}" alt="${product.name}">
+                    </div>
+                    <div class="dark-details">
+                        <div class="dark-title">${product.name}</div>
+                        <div class="dark-price">$${product.price.toFixed(2)}</div>
+                        <div style="margin-top:10px; text-align: right;"><button class="btn-dark" onclick="addDarkToCart(${index})">Add</button></div>
+                    </div>
+                </div>
+            `).join('');
+                initScrollAnimations();
+            }
+
+            // Add dark product to cart
+            window.addDarkToCart = (index) => {
+                const p = darkProducts[index];
+                if (p) {
+                    // push a shallow copy with a numeric price to the cart
+                    cart.push({ id: p.id, name: p.name, price: p.price, image: p.image });
+                    updateCart();
+                    openCart();
+                }
+            };
+            // Add to Cart
+            window.addToCart = (id) => {
+                const product = products.find(p => p.id === id);
+                if (product) {
+                    cart.push(product);
+                    updateCart();
+                    openCart();
+                }
+            };
+            // Remove from Cart
+            window.removeFromCart = (index) => {
+                cart.splice(index, 1);
+                updateCart();
+            };
+            // Update Cart UI
+            function updateCart() {
+                // Update Count
+                cartCountElement.textContent = cart.length;
+                // Update Items
+                cartItemsContainer.innerHTML = cart.map((item, index) => `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div>
+                        <h4>${item.name}</h4>
+                        <p>$${item.price.toFixed(2)}</p>
+                        <button class="btn-text" onclick="removeFromCart(${index})" style="color: red; background: none; border: none; cursor: pointer; font-size: 0.8rem; margin-top: 5px;">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+                if (cart.length === 0) {
+                    cartItemsContainer.innerHTML = '<p class="text-center">Your cart is empty.</p>';
+                }
+                // Update Total
+                const total = cart.reduce((sum, item) => sum + item.price, 0);
+                cartTotalElement.textContent = `$${total.toFixed(2)}`;
+            }
+            // Toggle Cart
+            function openCart() {
+                cartSidebar.classList.add('open');
+                cartOverlay.classList.add('open');
+            }
+            function closeCartSidebar() {
+                cartSidebar.classList.remove('open');
+                cartOverlay.classList.remove('open');
+            }
+            // Event Listeners
+            cartIcon.addEventListener('click', openCart);
+            closeCart.addEventListener('click', closeCartSidebar);
+            cartOverlay.addEventListener('click', closeCartSidebar);
+            // Scroll Animations
+            function initScrollAnimations() {
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                        }
+                    });
+                }, { threshold: 0.1 });
+                document.querySelectorAll('.scroll-reveal').forEach(el => observer.observe(el));
+            }
+            // Initialize
+            renderProducts();
+            renderDarkProducts();
+            initScrollAnimations();
+        });
+    </script>
+</body>
+</html>
